@@ -9,13 +9,16 @@ from functools import cmp_to_key
 from courses import *
 
 system('reset')
-# print(chr(27) + "[2J")
+
+MAX_DAYS = 10
+MIN_OP_COURSES = 0
+MAX_OP_COURSES = 10
 def check_days(schedule):
     l = [0] * 5
     for i in schedule:
         for j in i.times:
             l[j // 10] = 1
-    if sum(l) > 3:
+    if sum(l) > MAX_DAYS:
         return True
     return False
 
@@ -33,9 +36,8 @@ def compare(a, b):
     return -1
     
 
-# combs = product(optional_courses)
 combs = []
-for i in range(3, 10):
+for i in range(MIN_OP_COURSES, MAX_OP_COURSES):
     combs += combinations(optional_courses, i)
 valids = []
 for comb in combs:
